@@ -16,7 +16,7 @@ $.fn.CP = function() {
         instances[i].on("drag", function(color) {
             this.target.value = '#' + color;
         });
-        instances[i].on("exit", exit_but_this);
+        instances[i].on("click", exit_but_this);
     }
     return this;
 };
@@ -28,3 +28,8 @@ Usage
 ~~~ .javascript
 $('input[type="color"]').CP();
 ~~~
+
+Demo
+----
+
+https://jsfiddle.net/tovic/7frzcm1x
