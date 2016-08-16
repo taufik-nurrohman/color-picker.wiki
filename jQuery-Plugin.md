@@ -13,7 +13,7 @@ $.fn.CP = function() {
     }
     for (var i = 0, len = target.length; i < len; ++i) {
         instances[i] = new CP(target[i]);
-        instances[i].on("drag", function(color) {
+        instances[i].on("change", function(color) {
             this.target.value = '#' + color;
         });
         instances[i].on("click", exit_but_this);
@@ -42,7 +42,7 @@ With Options
 ~~~ .javascript
 $.fn.CP = function(config) {
     config = $.extend({
-        listen: "drag",
+        listen: "change",
         output: "hex" // `hex`, `rgb` or `hsv`
     }, config);
     var target = this,
