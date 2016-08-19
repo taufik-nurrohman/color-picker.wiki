@@ -5,20 +5,13 @@ Plugin
 $.fn.CP = function() {
     var target = this,
         instances = [];
-    function exit_but_this() {
-        for (var i = 0, len = instances.length; i < len; ++i) {
-            instances[i].exit();
-        }
-        this.enter();
-    }
     for (var i = 0, len = target.length; i < len; ++i) {
         instances[i] = new CP(target[i]);
         instances[i].on("change", function(color) {
             this.target.value = '#' + color;
         });
-        instances[i].on("click", exit_but_this);
     }
-    return this;
+    return instances;
 };
 ~~~
 
@@ -47,12 +40,6 @@ $.fn.CP = function(config) {
     }, config);
     var target = this,
         instances = [];
-    function exit_but_this() {
-        for (var i = 0, len = instances.length; i < len; ++i) {
-            instances[i].exit();
-        }
-        this.enter();
-    }
     for (var i = 0, len = target.length; i < len; ++i) {
         instances[i] = new CP(target[i]);
         instances[i].on(config.listen, function(color) {
@@ -65,9 +52,8 @@ $.fn.CP = function(config) {
             }
             this.target.value = v;
         });
-        instances[i].on("click", exit_but_this);
     }
-    return this;
+    return instances;
 };
 ~~~
 
